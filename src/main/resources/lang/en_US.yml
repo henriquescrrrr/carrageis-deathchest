@@ -1,0 +1,104 @@
+# ============================================
+# DeathChest Language File - English (US)
+# ============================================
+
+# Prefix for all messages
+prefix: "&8[&cDeathChest&8]&r "
+
+# Death Messages
+death:
+  chest-created: "&aYour death chest has been created!"
+  chest-location: "&7Location: &e{world} &7at &eX: {x}, Y: {y}, Z: {z}"
+  chest-location-clickable: "&7Location: &e{world} &7at &b[&eX: {x}, Y: {y}, Z: {z}&b] &7(Click to teleport)"
+  no-items: "&7You had no items to store."
+  void-death-relocated: "&eYour death chest was placed at a safe location above the void."
+  lava-death-relocated: "&eYour death chest was placed at a safe location away from lava."
+  placement-failed: "&cCould not find a safe location for your death chest! Items dropped at nearest safe spot."
+  keep-inventory-active: "&7KeepInventory is enabled, no death chest created."
+  max-chests-reached: "&cYou have reached the maximum number of death chests!"
+
+# Chest Interaction
+chest:
+  not-owner: "&cThis death chest belongs to &e{owner}&c!"
+  protection-remaining: "&7Protection expires in &e{time}&7."
+  protection-expired: "&7This chest's protection has expired."
+  xp-claimed: "&aYou claimed &e{xp} XP &afrom your death chest!"
+  xp-already-claimed: "&7XP has already been claimed from this chest."
+  no-xp-stored: "&7No XP was stored in this chest."
+  chest-empty: "&aYou have claimed all items from your death chest!"
+  chest-removed: "&7Your death chest has been removed."
+  inventory-full: "&cYour inventory is full! Some items remain in the chest."
+  cannot-break: "&cYou cannot break this death chest!"
+  owner-break: "&7You broke your death chest. Remaining items have been dropped."
+  in-use: "&cThis death chest is currently being used by another player. Try again in a moment."
+  collect-partial: "&eNot all items fit. Remaining items stay in the chest."
+
+# Chest Expiry
+expiry:
+  warning: "&cYour death chest at &e{location} &cwill expire in &e{time}&c!"
+  expired-items-dropped: "&cYour death chest has expired. Items have been dropped at the location."
+  expired-items-deleted: "&cYour death chest has expired and items have been removed."
+  expired-now-public: "&7Your death chest has expired and is now public."
+
+# Commands
+command:
+  reload-success: "&aDeathChest configuration reloaded!"
+  reload-failed: "&cFailed to reload configuration!"
+  no-permission: "&cYou don't have permission to do that!"
+  player-only: "&cThis command can only be used by players!"
+  usage: "&cUsage: &7/deathchest <reload|list|remove|locate|cleanholograms>"
+
+  list:
+    header: "&6=== Your Death Chests ==="
+    entry: "&7- &e{world} &7at &fX: {x}, Y: {y}, Z: {z} &7({time} remaining)"
+    entry-expired: "&7- &e{world} &7at &fX: {x}, Y: {y}, Z: {z} &c(expired)"
+    no-chests: "&7You have no active death chests."
+    admin-header: "&6=== {player}'s Death Chests ==="
+
+  remove:
+    success: "&aRemoved death chest at &e{location}&a."
+    not-found: "&cNo death chest found at that location."
+    usage: "&cUsage: &7/deathchest remove <x> <y> <z> [world]"
+
+  locate:
+    header: "&6=== Death Chest Locations ==="
+    nearest: "&7Nearest chest: &e{world} &7at &fX: {x}, Y: {y}, Z: {z} &7({distance} blocks away)"
+    no-chests: "&7You have no active death chests."
+
+  cleanholograms:
+    success: "&aRemoved &e{count} &aorphan hologram(s)."
+
+
+# Time Format
+time:
+  seconds: "{value}s"
+  minutes: "{value}m"
+  hours: "{value}h"
+  days: "{value}d"
+  expired: "expired"
+
+# GUI
+gui:
+  title: "&c☠ &e{player}'s Death Chest"
+  xp-none-name: "&7No XP Stored"
+  xp-bottle-name: "&a&lClaim XP"
+  xp-bottle-lore:
+    - "&7Stored XP: &e{xp}"
+    - ""
+    - "&eClick to claim!"
+  xp-bottle-claimed-name: "&7XP Claimed"
+  xp-bottle-claimed-lore:
+    - "&7XP has been claimed."
+  collect-all-name: "&a&l⬇ Collect All & Equip"
+  collect-all-lore:
+    - "&7Takes all items from the chest,"
+    - "&7equips your armor and offhand,"
+    - "&7and claims your XP."
+    - ""
+    - "&eClick to collect everything!"
+
+# Admin
+admin:
+  chest-created-log: "[DeathChest] Created chest for {player} at {location}"
+  chest-claimed-log: "[DeathChest] {player} claimed chest at {location}"
+  bypass-message: "&7(Admin bypass active)"

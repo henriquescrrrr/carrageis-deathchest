@@ -1,0 +1,137 @@
+# ============================================
+# DeathChest Configuration
+# ============================================
+
+# General Settings
+general:
+  # Default language (pt_PT, en_US, fr_FR)
+  language: pt_PT
+  # Enable debug messages
+  debug: false
+
+# World Settings
+worlds:
+  # Mode: "whitelist" or "blacklist"
+  mode: blacklist
+  # List of worlds (depending on mode)
+  list:
+    - world_example_disabled
+
+# Chest Creation Settings
+chest:
+  # Create chest even if keepInventory is enabled
+  create-with-keep-inventory: false
+  # Store player XP in the chest
+  store-xp: true
+  # XP percentage to store (0.0 to 1.0, 1.0 = 100%)
+  xp-percentage: 1.0
+  # Maximum chests per player (0 = unlimited)
+  max-chests-per-player: 5
+  # Override oldest chest when max is reached
+  override-oldest-on-max: true
+
+# Placement Settings
+placement:
+  # Search radius for safe placement (blocks)
+  safe-search-radius: 10
+  # Void death: radius to search for safe location
+  void-placement-radius: 16
+  # Minimum Y level to consider as void death
+  void-y-threshold: -64
+  # Place chest on water surface if death in water
+  water-surface-placement: true
+
+# Protection Settings
+protection:
+  # Protection duration in seconds (0 = permanent until claimed)
+  duration-seconds: 300
+  # Allow anyone to loot the chest immediately (ignores protection)
+  # If true, any player can loot any death chest at any time, even during protection.
+  allow-public-loot: false
+  # Allow the killer to loot the victim's death chest during the protection window.
+  # Example: Player A kills Player B → Player A can open Player B's chest
+  # even while protection is still active.
+  # NOTE: This only applies during the protection period. After protection
+  # expires, 'allow-public-loot-after-expiry' controls whether anyone can loot.
+  allow-killer-loot-during-protection: false
+  # Allow anyone to loot after protection expires.
+  # When true, once the protection timer ends, any player can open the chest.
+  # This is the most common configuration for PvP/survival servers:
+  #   allow-public-loot: false
+  #   allow-killer-loot-during-protection: true
+  #   allow-public-loot-after-expiry: true
+  # This means: during protection only owner + killer can access;
+  # after protection anyone can access.
+  allow-public-loot-after-expiry: true
+  # Chest expiry time in seconds (0 = never expire, chest remains forever)
+  expiry-seconds: 3600
+  # What happens when chest expires:
+  # DROP_ITEMS - drop items on ground
+  # DELETE_ITEMS - delete items (not recommended)
+  # KEEP_PUBLIC - keep chest but make it public
+  expiry-action: DROP_ITEMS
+  # Prevent breaking the chest block
+  prevent-breaking: true
+  # Allow owner to break their chest
+  allow-owner-break: true
+  # Prevent explosions from destroying chest
+  explosion-proof: true
+  # Prevent hoppers from pulling items
+  hopper-proof: true
+  # Prevent fire/lava destruction
+  lava-safe: true
+  # Prevent pistons from moving chest
+  piston-proof: true
+
+
+# Visual Settings
+visuals:
+  # Show hologram above chest (requires no dependencies, uses armor stands)
+  hologram-enabled: true
+  # Hologram text lines (supports color codes and placeholders)
+  # Placeholders: {player}, {time_remaining}, {items_count}
+  hologram-lines:
+    - "&c☠ &e{player}'s Death Chest &c☠"
+    - "&7Items: &f{items_count}"
+  # Show particles around chest
+  particles-enabled: true
+  # Particle type (FLAME, SOUL_FIRE_FLAME, END_ROD, etc.)
+  particle-type: SOUL_FIRE_FLAME
+  # Particle count
+  particle-count: 5
+  # Particle spawn interval in ticks (20 = 1 second)
+  particle-interval: 40
+
+# Message Settings
+messages:
+  # Send death chest location to player on death
+  send-location-on-death: true
+  # Show clickable coordinates (teleport command)
+  clickable-coordinates: true
+  # Command to run on coordinate click (use {x} {y} {z} {world})
+  click-command: "/tp {x} {y} {z}"
+
+# Inventory Layout
+layout:
+  # Armor slots in chest (helmet, chestplate, leggings, boots)
+  armor-row: 0
+  armor-start-slot: 0
+  # Offhand slot in chest
+  offhand-slot: 4
+  # Main inventory start slot
+  inventory-start-slot: 9
+  # Hotbar start slot
+  hotbar-start-slot: 45
+  # XP bottle indicator slot (shows stored XP, click to claim)
+  xp-indicator-slot: 8
+
+# Admin Settings
+admin:
+  # Permission to bypass protection
+  bypass-permission: deathchest.bypass
+  # Permission for admin commands
+  admin-permission: deathchest.admin
+  # Log chest creations
+  log-creations: true
+  # Log chest claims
+  log-claims: true

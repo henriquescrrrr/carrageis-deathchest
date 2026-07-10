@@ -1,0 +1,104 @@
+# ============================================
+# DeathChest Language File - Português (Portugal)
+# ============================================
+
+# Prefixo para todas as mensagens
+prefix: "&8[&cDeathChest&8]&r "
+
+# Mensagens de Morte
+death:
+  chest-created: "&aO teu baú da morte foi criado!"
+  chest-location: "&7Localização: &e{world} &7em &eX: {x}, Y: {y}, Z: {z}"
+  chest-location-clickable: "&7Localização: &e{world} &7em &b[&eX: {x}, Y: {y}, Z: {z}&b] &7(Clica para teleportar)"
+  no-items: "&7Não tinhas itens para guardar."
+  void-death-relocated: "&eO teu baú da morte foi colocado num local seguro acima do vazio."
+  lava-death-relocated: "&eO teu baú da morte foi colocado num local seguro longe da lava."
+  placement-failed: "&cNão foi possível encontrar um local seguro para o teu baú da morte! Itens largados no local mais próximo."
+  keep-inventory-active: "&7KeepInventory está ativo, nenhum baú da morte foi criado."
+  max-chests-reached: "&cAtingiste o número máximo de baús da morte!"
+
+# Interação com o Baú
+chest:
+  not-owner: "&cEste baú da morte pertence a &e{owner}&c!"
+  protection-remaining: "&7A proteção expira em &e{time}&7."
+  protection-expired: "&7A proteção deste baú expirou."
+  xp-claimed: "&aReclamaste &e{xp} XP &ado teu baú da morte!"
+  xp-already-claimed: "&7O XP já foi reclamado deste baú."
+  no-xp-stored: "&7Nenhum XP foi guardado neste baú."
+  chest-empty: "&aReclamaste todos os itens do teu baú da morte!"
+  chest-removed: "&7O teu baú da morte foi removido."
+  inventory-full: "&cO teu inventário está cheio! Alguns itens permanecem no baú."
+  cannot-break: "&cNão podes partir este baú da morte!"
+  owner-break: "&7Partiste o teu baú da morte. Os itens restantes foram largados."
+  in-use: "&cEste baú da morte está a ser usado por outro jogador. Tenta novamente num momento."
+  collect-partial: "&eNem todos os itens couberam. Os restantes ficam no baú."
+
+# Expiração do Baú
+expiry:
+  warning: "&cO teu baú da morte em &e{location} &cexpira em &e{time}&c!"
+  expired-items-dropped: "&cO teu baú da morte expirou. Os itens foram largados no local."
+  expired-items-deleted: "&cO teu baú da morte expirou e os itens foram removidos."
+  expired-now-public: "&7O teu baú da morte expirou e agora é público."
+
+# Comandos
+command:
+  reload-success: "&aConfiguração do DeathChest recarregada!"
+  reload-failed: "&cFalha ao recarregar a configuração!"
+  no-permission: "&cNão tens permissão para fazer isso!"
+  player-only: "&cEste comando só pode ser usado por jogadores!"
+  usage: "&cUso: &7/deathchest <reload|list|remove|locate|cleanholograms>"
+
+  list:
+    header: "&6=== Os Teus Baús da Morte ==="
+    entry: "&7- &e{world} &7em &fX: {x}, Y: {y}, Z: {z} &7({time} restante)"
+    entry-expired: "&7- &e{world} &7em &fX: {x}, Y: {y}, Z: {z} &c(expirado)"
+    no-chests: "&7Não tens baús da morte ativos."
+    admin-header: "&6=== Baús da Morte de {player} ==="
+
+  remove:
+    success: "&aRemovido baú da morte em &e{location}&a."
+    not-found: "&cNenhum baú da morte encontrado nessa localização."
+    usage: "&cUso: &7/deathchest remove <x> <y> <z> [mundo]"
+
+  locate:
+    header: "&6=== Localizações dos Baús da Morte ==="
+    nearest: "&7Baú mais próximo: &e{world} &7em &fX: {x}, Y: {y}, Z: {z} &7({distance} blocos de distância)"
+    no-chests: "&7Não tens baús da morte ativos."
+
+  cleanholograms:
+    success: "&aRemovidos &e{count} &aholograma(s) órfão(s)."
+
+
+# Formato de Tempo
+time:
+  seconds: "{value}s"
+  minutes: "{value}m"
+  hours: "{value}h"
+  days: "{value}d"
+  expired: "expirado"
+
+# Interface
+gui:
+  title: "&c☠ &eBaú da Morte de {player}"
+  xp-none-name: "&7Sem XP Guardado"
+  xp-bottle-name: "&a&lReclamar XP"
+  xp-bottle-lore:
+    - "&7XP Guardado: &e{xp}"
+    - ""
+    - "&eClica para reclamar!"
+  xp-bottle-claimed-name: "&7XP Reclamado"
+  xp-bottle-claimed-lore:
+    - "&7O XP foi reclamado."
+  collect-all-name: "&a&l⬇ Recolher Tudo & Equipar"
+  collect-all-lore:
+    - "&7Recolhe todos os itens do baú,"
+    - "&7equipa a armadura e offhand,"
+    - "&7e recolhe o XP."
+    - ""
+    - "&eClica para recolher tudo!"
+
+# Administração
+admin:
+  chest-created-log: "[DeathChest] Criado baú para {player} em {location}"
+  chest-claimed-log: "[DeathChest] {player} reclamou baú em {location}"
+  bypass-message: "&7(Bypass de admin ativo)"

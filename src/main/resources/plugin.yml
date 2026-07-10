@@ -1,0 +1,37 @@
+name: DeathChest
+version: '${project.version}'
+main: pt.henrique.deathchest.DeathChest
+api-version: '1.21'
+description: Professional Death Chests plugin - safely stores player items and XP on death
+author: Henrique
+website: https://github.com/henrique/DeathChest
+
+softdepend:
+  - PlayerSettings
+  - BuildersDream
+
+commands:
+  deathchest:
+    description: Death Chest commands
+    usage: /<command> <reload|list|remove|locate|cleanholograms>
+    aliases: [dc, dchest]
+
+permissions:
+  deathchest.use:
+    description: Allows players to have death chests created on death
+    default: true
+  deathchest.locate:
+    description: Allows players to locate their death chests
+    default: true
+  deathchest.admin:
+    description: Full admin access to death chest commands
+    default: op
+  deathchest.admin.clean:
+    description: Permission to clean orphan holograms
+    default: op
+  deathchest.bypass:
+    description: Bypass chest protection and access any death chest
+    default: op
+  deathchest.break.others:
+    description: Break other players' death chests
+    default: op

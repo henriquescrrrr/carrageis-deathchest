@@ -1,0 +1,105 @@
+# ============================================
+# DeathChest Language File - Français (France)
+# ============================================
+
+# Préfixe pour tous les messages
+prefix: "&8[&cDeathChest&8]&r "
+
+# Messages de Mort
+death:
+  chest-created: "&aTon coffre de mort a été créé !"
+  chest-location: "&7Emplacement : &e{world} &7à &eX: {x}, Y: {y}, Z: {z}"
+  chest-location-clickable: "&7Emplacement : &e{world} &7à &b[&eX: {x}, Y: {y}, Z: {z}&b] &7(Clique pour te téléporter)"
+  no-items: "&7Tu n'avais aucun objet à stocker."
+  void-death-relocated: "&eTon coffre de mort a été placé à un endroit sûr au-dessus du vide."
+  lava-death-relocated: "&eTon coffre de mort a été placé à un endroit sûr loin de la lave."
+  placement-failed: "&cImpossible de trouver un emplacement sûr pour ton coffre de mort ! Objets lâchés au point sûr le plus proche."
+  keep-inventory-active: "&7KeepInventory est activé, aucun coffre de mort créé."
+  max-chests-reached: "&cTu as atteint le nombre maximum de coffres de mort !"
+
+# Interaction avec le Coffre
+chest:
+  not-owner: "&cCe coffre de mort appartient à &e{owner}&c !"
+  protection-remaining: "&7La protection expire dans &e{time}&7."
+  protection-expired: "&7La protection de ce coffre a expiré."
+  xp-claimed: "&aTu as récupéré &e{xp} XP &ade ton coffre de mort !"
+  xp-already-claimed: "&7L'XP a déjà été récupérée de ce coffre."
+  no-xp-stored: "&7Aucun XP n'a été stocké dans ce coffre."
+  chest-empty: "&aTu as récupéré tous les objets de ton coffre de mort !"
+  chest-removed: "&7Ton coffre de mort a été supprimé."
+  inventory-full: "&cTon inventaire est plein ! Certains objets restent dans le coffre."
+  cannot-break: "&cTu ne peux pas casser ce coffre de mort !"
+  owner-break: "&7Tu as cassé ton coffre de mort. Les objets restants ont été lâchés."
+  in-use: "&cCe coffre de mort est actuellement utilisé par un autre joueur. Réessaie dans un instant."
+  collect-partial: "&eTous les objets n'ont pas pu être récupérés. Les restants restent dans le coffre."
+
+# Expiration du Coffre
+expiry:
+  warning: "&cTon coffre de mort à &e{location} &cexpire dans &e{time}&c !"
+  expired-items-dropped: "&cTon coffre de mort a expiré. Les objets ont été lâchés sur place."
+  expired-items-deleted: "&cTon coffre de mort a expiré et les objets ont été supprimés."
+  expired-now-public: "&7Ton coffre de mort a expiré et est maintenant public."
+
+# Commandes
+command:
+  reload-success: "&aConfiguration du DeathChest rechargée !"
+  reload-failed: "&cÉchec du rechargement de la configuration !"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  player-only: "&cCette commande ne peut être utilisée que par des joueurs !"
+  usage: "&cUtilisation : &7/deathchest <reload|list|remove|locate|cleanholograms>"
+
+  list:
+    header: "&6=== Tes Coffres de Mort ==="
+    entry: "&7- &e{world} &7à &fX: {x}, Y: {y}, Z: {z} &7({time} restant)"
+    entry-expired: "&7- &e{world} &7à &fX: {x}, Y: {y}, Z: {z} &c(expiré)"
+    no-chests: "&7Tu n'as aucun coffre de mort actif."
+    admin-header: "&6=== Coffres de Mort de {player} ==="
+
+  remove:
+    success: "&aCoffre de mort supprimé à &e{location}&a."
+    not-found: "&cAucun coffre de mort trouvé à cet emplacement."
+    usage: "&cUtilisation : &7/deathchest remove <x> <y> <z> [monde]"
+
+  locate:
+    header: "&6=== Emplacements des Coffres de Mort ==="
+    nearest: "&7Coffre le plus proche : &e{world} &7à &fX: {x}, Y: {y}, Z: {z} &7({distance} blocs)"
+    no-chests: "&7Tu n'as aucun coffre de mort actif."
+
+  cleanholograms:
+    success: "&aSupprimé &e{count} &ahologramme(s) orphelin(s)."
+
+
+# Format de Temps
+time:
+  seconds: "{value}s"
+  minutes: "{value}m"
+  hours: "{value}h"
+  days: "{value}j"
+  expired: "expiré"
+
+# Interface
+gui:
+  title: "&c☠ &eCoffre de Mort de {player}"
+  xp-none-name: "&7Aucun XP Stocké"
+  xp-bottle-name: "&a&lRécupérer XP"
+  xp-bottle-lore:
+    - "&7XP Stocké : &e{xp}"
+    - ""
+    - "&eClique pour récupérer !"
+  xp-bottle-claimed-name: "&7XP Récupérée"
+  xp-bottle-claimed-lore:
+    - "&7L'XP a été récupérée."
+  collect-all-name: "&a&l⬇ Tout Récupérer & Équiper"
+  collect-all-lore:
+    - "&7Récupère tous les objets du coffre,"
+    - "&7équipe ton armure et ta main secondaire,"
+    - "&7et récupère ton XP."
+    - ""
+    - "&eClique pour tout récupérer !"
+
+# Administration
+admin:
+  chest-created-log: "[DeathChest] Coffre créé pour {player} à {location}"
+  chest-claimed-log: "[DeathChest] {player} a récupéré le coffre à {location}"
+  bypass-message: "&7(Bypass admin actif)"
+
