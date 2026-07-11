@@ -4,7 +4,7 @@ main: pt.henrique.deathchest.DeathChest
 api-version: '1.21'
 description: Professional Death Chests plugin - safely stores player items and XP on death
 author: Henrique
-website: https://github.com/henrique/DeathChest
+website: https://github.com/henriquescrrrr/carrageis-deathchest
 
 softdepend:
   - PlayerSettings
