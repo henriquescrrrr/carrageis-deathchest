@@ -66,6 +66,11 @@ public final class DeathChestGui {
         return inv;
     }
 
+    /**
+     * Chest data must own its stacks: {@code getItem} returns a live view of the GUI
+     * inventory and the rows are written on an async task, so an un-cloned stack could
+     * still change between the sync and the write.
+     */
     public static void syncToData(DeathChestData chestData, Inventory guiInventory) {
         ItemStack[] items = new ItemStack[GUI_SIZE];
         for (int i = 0; i < GUI_SIZE; i++) {
@@ -73,7 +78,8 @@ public final class DeathChestGui {
                 items[i] = null; // Never persist GUI buttons
                 continue;
             }
-            items[i] = guiInventory.getItem(i);
+            ItemStack item = guiInventory.getItem(i);
+            items[i] = item == null ? null : item.clone();
         }
         chestData.setItems(items);
     }

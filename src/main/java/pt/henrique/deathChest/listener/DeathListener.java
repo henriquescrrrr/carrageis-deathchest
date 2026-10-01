@@ -14,6 +14,7 @@ import pt.henrique.deathchest.chest.DeathChestManager;
 import pt.henrique.deathchest.config.ConfigManager;
 import pt.henrique.deathchest.hook.BuildersDreamHook;
 import pt.henrique.deathchest.i18n.LanguageManager;
+import pt.henrique.deathchest.util.ContainerItemUtil;
 import pt.henrique.deathchest.util.SafeLocationFinder;
 
 import java.util.ArrayList;
@@ -85,14 +86,19 @@ public class DeathListener implements Listener {
         // Create the complete inventory array (41 slots: 0-35 inventory, 36-39 armor, 40 offhand)
         ItemStack[] fullInventory = new ItemStack[41];
 
-        // Copy main inventory (hotbar + main = 36 slots)
+        // Clone, never alias. getStorageContents()/getArmorContents() hand back live views of
+        // the player's stacks and the chest rows are written on an async task, so a stack kept
+        // by reference can still be rewritten after the snapshot — a hand-shulker write-back
+        // later in the death flow does exactly that to a container's payload.
         ItemStack[] playerInventory = player.getInventory().getStorageContents();
-        System.arraycopy(playerInventory, 0, fullInventory, 0, Math.min(playerInventory.length, 36));
+        for (int i = 0; i < playerInventory.length && i < 36; i++) {
+            fullInventory[i] = playerInventory[i] == null ? null : playerInventory[i].clone();
+        }
 
         // Copy armor
         ItemStack[] armor = player.getInventory().getArmorContents();
         for (int i = 0; i < armor.length && i < 4; i++) {
-            fullInventory[36 + i] = armor[i];
+            fullInventory[36 + i] = armor[i] == null ? null : armor[i].clone();
         }
 
         // Copy offhand
@@ -109,9 +115,17 @@ public class DeathListener implements Listener {
         // which may still contain them at this point.
         if (buildersDreamHook != null && buildersDreamHook.isAvailable()) {
             for (int i = 0; i < fullInventory.length; i++) {
-                if (fullInventory[i] != null && buildersDreamHook.isDreamItem(fullInventory[i])) {
+                ItemStack stored = fullInventory[i];
+                if (stored == null) continue;
+                if (buildersDreamHook.isDreamItem(stored)) {
                     fullInventory[i] = null;
+                    continue;
                 }
+                // A dream item inside a shulker box, a bundle or a loaded SULFUR_CUBE_BUCKET
+                // passes the check above and then outlives the creative service, because a
+                // death chest persists across restarts. Only the payload entry is removed;
+                // the container and the player's real items stay.
+                ContainerItemUtil.stripMatching(stored, buildersDreamHook::isDreamItem);
             }
         }
 
