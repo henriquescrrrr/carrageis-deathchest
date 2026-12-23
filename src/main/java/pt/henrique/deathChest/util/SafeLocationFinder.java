@@ -222,6 +222,9 @@ public class SafeLocationFinder {
 
         if (type.isAir()) return true;
         if (LIQUID_MATERIALS.contains(type)) return true;
+        // 26.4 ice crystals are not flagged solid, unlike amethyst clusters. The chest
+        // would delete the crystal without a drop, so search for another cell.
+        if (type == Material.ICE_CRYSTAL) return false;
         if (!type.isSolid()) return true;
 
         // Some replaceable blocks
